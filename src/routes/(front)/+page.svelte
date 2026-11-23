@@ -9,8 +9,12 @@
 	import 'swiper/css/pagination';
 	import TriplesActualites from '$lib/components/TriplesActualites.svelte';
 	import Partenaires from '$lib/components/Partenaires.svelte';
+	import VideoYoutube from '$lib/components/VideoYoutube.svelte';
 
 	export let data;
+
+	// Vidéo de présentation de la fédération (https://youtu.be/zi4VEPCYTro).
+	const VIDEO_ACCUEIL = 'zi4VEPCYTro';
 	const { actualites, partenaires } = data;
 
 	onMount(() => {
@@ -178,6 +182,11 @@
 			>
 		</div>
 	</div>
+	<section class="bg-white flex justify-center sm:py-16 py-8 sm:px-0 px-4">
+		<div class="relative sm:w-[70%] w-full aspect-video">
+			<VideoYoutube id={VIDEO_ACCUEIL} titre="Présentation de la FFACB" />
+		</div>
+	</section>
 	<div class="bg-red flex justify-center items-center pt-9 flex-col sm:flex-row pb-9 sm:p-32 p-8">
 		<div class="h-auto">
 			<img width="354" height="370" class="h-48 w-auto" src="/images/carte-pin.jpg" alt="persona" />
