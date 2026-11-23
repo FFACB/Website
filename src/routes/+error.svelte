@@ -4,9 +4,14 @@
 	import SimpleButton from '$lib/components/SimpleButton.svelte';
 </script>
 
+<svelte:head>
+	<title>Page introuvable | FFACB</title>
+	<meta name="robots" content="noindex" />
+</svelte:head>
+
 <div class="w-full h-full flex flex-col justify-end items-start relative shadow-inner">
 	<div class=" w-full h-full">
-		<img
+		<img width="1440" height="1080"
 			class="w-full h-full object-cover bg-cover"
 			src="/images/aa13a171-ec01-489e-bd5d-36032fb5352b.jpg?width=1920&height=1080"
 			alt="federation"

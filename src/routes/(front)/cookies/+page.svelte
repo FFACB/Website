@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	const donneesPerso = {
 		$website$: 'https://www.ffacb.fr',
 		$nomEntreprise$: 'FEDERATION FRANCAISE DES ARTISANS COOPERATEURS DU BATIMENT',
@@ -6,6 +7,11 @@
 		$representantCnil$: 'Vibert-vallet Guillian'
 	};
 </script>
+
+<Seo
+	title="Politique de cookies | FFACB"
+	description="Utilisation des cookies sur le site ffacb.fr et gestion de vos préférences."
+/>
 
 
 <div class="donnees bg-white">

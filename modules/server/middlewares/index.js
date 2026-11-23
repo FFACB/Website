@@ -15,11 +15,25 @@ const middlewares = function (app, dirname) {
 	app.use(['/uploads', '/images'], (req, res, next) => {
 		const imageRegex = /\.(jpg|jpeg|png|bmp|webp|avif)$/i;
 
-		if (imageRegex.test(req.url)) {
+		// req.path, pas req.url : req.url contient les paramètres (?width=…), qui empêchaient de
+		// reconnaître l'extension et faisaient servir l'image d'origine sans redimensionnement.
+		if (imageRegex.test(req.path)) {
 			const { width, height } = req.query;
-			const fullpath = path
-				.join(dirname, req.baseUrl.includes('images') ? 'static' : '', req.baseUrl, req.url)
+			const racine = path
+				.join(dirname, req.baseUrl.includes('images') ? 'static' : '', req.baseUrl)
 				.replace('\\', '');
+			let fullpath;
+			try {
+				fullpath = path.join(racine, decodeURIComponent(req.path));
+			} catch {
+				return next();
+			}
+
+			// Le chemin décodé ne doit pas sortir du dossier d'images (« %2e%2e/ »).
+			if (!fullpath.startsWith(racine)) {
+				return next();
+			}
+
 			sharpen({
 				fullpath,
 				width,

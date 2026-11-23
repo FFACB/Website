@@ -1,13 +1,19 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import SimpleButton from '$lib/components/SimpleButton.svelte';
 
 	let isAssurancesEnabled = true;
 </script>
 
+<Seo
+	title="Faire construire sa maison avec des artisans coopérateurs | FFACB"
+	description="Construction, rénovation ou agrandissement : confiez votre projet à des artisans coopérateurs de proximité, avec les garanties du contrat CCMI."
+/>
+
 <div
 	class="w-full h-[calc(100vh-112px)] flex flex-col justify-end items-start relative shadow-inner"
 >
-	<img
+	<img width="1620" height="1080"
 		class="w-full h-full object-cover bg-cover absolute"
 		src="/images/DSC03-6-scaled.jpg?width=1920&height=1080"
 		alt="federation"
@@ -15,7 +21,7 @@
 	<div
 		class="relative sm:ml-32 ml-0 flex h-[95%] sm:w-2/5 w-full flex-col justify-end items-center overflow-hidden"
 	>
-		<img
+		<img width="240" height="543"
 			class="absolute w-full top-0 sm:block hidden"
 			alt="background"
 			src="/images/pictos/FFACB_formebleu.svg"
@@ -69,7 +75,7 @@
 	</div>
 	<div class="basis-1/2 flex-col hidden md:flex">
 		<div class="h-full w-full relative overflow-hidden">
-			<img
+			<img width="282" height="600"
 				class="absolute top-1/2 -translate-y-1/2 right-0 scale-150"
 				src="/images/profesionnel-droit.png"
 				alt="travaux"
@@ -81,7 +87,7 @@
 <div class="flex flex-row bg-dark overflow-hidden">
 	<div class="basis-1/2 flex-col hidden md:flex">
 		<div class="h-full w-full relative">
-			<img
+			<img width="282" height="600"
 				class="absolute -scale-x-150 top-1/2 -translate-y-1/2 left- scale-150"
 				src="/images/profesionnel-droit.png"
 				alt="travaux"
@@ -92,7 +98,7 @@
 	<div class="basis-full md:basis-1/2 p-16 sm:pr-48 pr-16 md:pl-0 sm:pl-48 sm:w-auto w-full">
 		<h2 class="h2-blue font-bold">Pourquoi faire appel à une coopérative membre de la FFACB ?</h2>
 		<br />
-		<!-- <img src="/images/pictos/picto-certif.svg" class="w-20" alt="picto certif" />
+		<!-- <img width="512" height="512" src="/images/pictos/picto-certif.svg" class="w-20" alt="picto certif" />
 		<br />
 		<h3 class="h2-blue font-bold text-base">UN GAGE DE QUALITÉ ET DE SAVOIR-FAIRE</h3>
 		<p class="text-white">
@@ -101,7 +107,7 @@
 			compétences avérées et s'adaptent aux exigences spécifiques de chaque projet
 		</p> -->
 		<br />
-		<img src="/images/pictos/picto-certif.svg" class="w-20" alt="picto certif" />
+		<img width="512" height="512" src="/images/pictos/picto-certif.svg" class="w-20" alt="picto certif" />
 		<br />
 		<h3 class="h2-blue font-bold text-base">
 			UNE COORDINATION FACILITÉE ET DES INTERMÉDIAIRES LIMITÉS
@@ -129,7 +135,7 @@
 
 <div class="flex w-full sm:flex-row flex-col">
 	<div class="text-white sm:w-1/2 w-full p-16 sm:pl-48 bg-lightgrey flex flex-col">
-		<img src="/images/pictos/picto-interlocuteur.svg" class="w-20" alt="picto justice" />
+		<img width="512" height="512" src="/images/pictos/picto-interlocuteur.svg" class="w-20" alt="picto justice" />
 		<br />
 		<h3 class="h2-blue font-bold text-base">UN INTERLOCUTEUR UNIQUE</h3>
 		<p class="text-dark">
@@ -146,7 +152,7 @@
 	</div>
 
 	<div class="text-white sm:w-1/2 w-full p-16 sm:pr-48 bg-white flex flex-col">
-		<img src="/images/pictos/picto-justice.svg" class="w-20" alt="picto justice" />
+		<img width="480" height="480" src="/images/pictos/picto-justice.svg" class="w-20" alt="picto justice" />
 		<br />
 		<h3 class="h2-blue font-bold text-base">UNE CONFORMITÉ À LA RÈGLEMENTATION</h3>
 		<p class="text-dark">
@@ -181,7 +187,7 @@
 </div>
 <div class="bg-dark flex sm:flex-row flex-col justify-center items-center pt-9 pb-9">
 	<div class="text-white sm:w-1/2 w-full p-16 sm:pl-48 flex flex-col">
-		<img src="/images/pictos/picto-assur.svg" class="w-20" alt="picto assur" />
+		<img width="512" height="512" src="/images/pictos/picto-assur.svg" class="w-20" alt="picto assur" />
 		<br />
 		<h3 class="h2-blue font-bold text-base">UN GAGE DE QUALITÉ ET DE SAVOIR-FAIRE</h3>
 		<p class="text-white">
@@ -273,7 +279,7 @@
 </div>
 <div class="bg-white pb-4">
 	<div class="flex flex-col justify-center items-center p-16 sm:pr-48 sm:pl-48">
-		<img src="/images/pictos/picto-conformite.svg" class="w-20" alt="picto justice" />
+		<img width="512" height="512" src="/images/pictos/picto-conformite.svg" class="w-20" alt="picto justice" />
 		<br />
 		<h3 class="h2-blue font-bold text-base">UNE GARANTIE DE CONFORMITÉ DES TRAVAUX RÉALISÉS :</h3>
 		<p class="text-dark">
@@ -326,7 +332,7 @@
 
 <div class="bg-dark flex sm:flex-row flex-col justify-center items-start pt-9 pb-9">
 	<div class="text-white sm:w-1/2 w-full p-16 sm:pl-48 flex flex-col">
-		<img src="/images/pictos/picto-shake.svg" class="w-20" alt="picto shake" />
+		<img width="512" height="512" src="/images/pictos/picto-shake.svg" class="w-20" alt="picto shake" />
 		<br />
 		<h3 class="h2-blue font-bold text-base">UN SUIVI ET UN ACCOMPAGNEMENT PERSONNALISÉS</h3>
 		<p class="text-white">
@@ -344,7 +350,7 @@
 	</div>
 
 	<div class="text-white sm:w-1/2 w-full p-16 sm:pr-48 flex flex-col">
-		<img src="/images/pictos/picto-quali.svg" class="w-20" alt="picto quali" />
+		<img width="512" height="512" src="/images/pictos/picto-quali.svg" class="w-20" alt="picto quali" />
 		<br />
 		<h3 class="h2-blue font-bold text-base">UNE DÉMARCHE QUALITÉ</h3>
 		<p class="text-white">
@@ -358,7 +364,7 @@
 
 <div class="bg-white pb-4">
 	<div class="flex flex-col justify-center items-center p-16 sm:pr-48 sm:pl-48 sm:pb-48 pb-32">
-		<img src="/images/pictos/picto-conformite.svg" class="w-20" alt="picto justice" />
+		<img width="512" height="512" src="/images/pictos/picto-conformite.svg" class="w-20" alt="picto justice" />
 		<br />
 		<h3 class="h2-blue font-bold text-base">
 			UN IMPACT LOCAL ET UN SOUTIEN À L'ÉCONOMIE SOLIDAIRE :
@@ -377,7 +383,7 @@
 				<div
 					class="absolute top-0 -translate-y-1/2 border bg-white border-black rounded-full w-32 p-4"
 				>
-					<img
+					<img width="600" height="589"
 						src="/images/pictos/picto-femme.svg"
 						class="fill-blue p-2 text-blue"
 						alt="picto quali"
@@ -409,7 +415,7 @@
 				<div
 					class="absolute top-0 -translate-y-1/2 border bg-white border-black rounded-full w-32 p-4"
 				>
-					<img
+					<img width="512" height="512"
 						src="/images/pictos/picto-interlocuteur.svg"
 						class="fill-blue p-4 text-blue"
 						alt="picto quali"
@@ -466,7 +472,7 @@
 <div class="bg-white flex justify-center items-center pt-12 pb-12">
 	<div class="h-auto sm:block hidden">
 		<div class=" border bg-dark border-black rounded-full p-8 w-32">
-			<img src="/images/pictos/picto-femme.svg" class="" alt="picto quali" />
+			<img width="600" height="589" src="/images/pictos/picto-femme.svg" class="" alt="picto quali" />
 		</div>
 	</div>
 	<div class="sm:w-3/5 w-full sm:p-0 p-16 sm:ml-7">

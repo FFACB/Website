@@ -6,6 +6,7 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import { onMount } from 'svelte';
+	import { SITE_URL } from '$lib/seo';
 	import './app.pcss';
 
 	let { data, children } = $props();
@@ -66,31 +67,11 @@
 		{@html PUBLIC_HEAD_TAG_MANAGER.value}
 	{/if}
 
-	<link rel="icon" type="image/svg" href="/favicon.png" />
-
-	<title
-		>La Fédération Française des Artisans Coopérateurs du Bâtiment est une Organisation
-		Professionnelle Nationale créée en 1988</title
-	>
-	<meta
-		name="description"
-		content="La Fédération Française des Artisans Coopérateurs du Bâtiment est une Organisation Professionnelle Nationale créée en 1988"
-	/>
-	<meta
-		property="og:title"
-		content="La Fédération Française des Artisans Coopérateurs du Bâtiment."
-	/>
-	<meta
-		property="og:description"
-		content="La Fédération Française des Artisans Coopérateurs du Bâtiment est une Organisation Professionnelle Nationale créée en 1988"
-	/>
-	<meta property="og:image" content="/favicon.png" />
-	<meta property="og:url" content="https://www.ffacb.fr/" />
+	<!-- Title, description, og:title, og:description, og:url et canonical sont définis par page via <Seo>. -->
+	<meta property="og:image" content="{SITE_URL}/favicon.png" />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="FFACB" />
 	<meta property="og:locale" content="fr_FR" />
-
-	<link rel="canonical" href="http://www.ffacb.fr/" />
 </svelte:head>
 
 {#if PUBLIC_BODY_TAG_MANAGER && PUBLIC_BODY_TAG_MANAGER.value != null && PUBLIC_BODY_TAG_MANAGER.value.length > 0}

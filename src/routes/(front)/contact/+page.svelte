@@ -1,4 +1,5 @@
 <script>
+	import Seo from '$lib/components/Seo.svelte';
 	import Contact from '$lib/components/Contact.svelte';
 	import TriplesActualites from '$lib/components/TriplesActualites.svelte';
 
@@ -7,17 +8,22 @@
 	const { PUBLIC_RECAPCHA_SITEKEY } = parametres;
 </script>
 
+<Seo
+	title="Contacter la FFACB"
+	description="Une question sur la fédération, la création d'une coopérative ou un projet de construction ? Contactez la FFACB."
+/>
+
 <div
 	class="w-full h-[calc(100vh-112px)] flex flex-col justify-end items-start relative shadow-inner"
 >
-	<img
+	<img width="1620" height="1080"
 		class="w-full h-full object-cover bg-cover absolute"
 		src="/images/MAISON DB (3).jpg?width=1920&height=1080"
 		alt="federation"
 	/>
 	<div class="relative sm:ml-32 flex h-full sm:w-2/5 sm:bg-transparent [@media(max-height:786px)]:bg-blue w-full flex-col justify-center items-center">
 		<div class="absolute top-50 z-10">
-			<img
+			<img width="240" height="543"
 				class="w-full h-full object-cover bg-cover scale-x-[2] scale-y-150 sm:block hidden [@media(max-height:786px)]:hidden"
 				alt="background"
 				src="/images/pictos/FFACB_formebleu.svg"
@@ -30,7 +36,7 @@
 				<h2 class="uppercase font-bold ml-12">Siège social :</h2>
 				<p class="font-semibold ml-12">FFACB</p>
 				<div class="m-2 flex">
-					<img
+					<img width="150" height="150"
 						src="/images/pictos/FFACB_picto_localisation_dark.svg"
 						class="w-6 h-6 rounded-full bg-dark"
 						alt="Map"
@@ -42,7 +48,7 @@
 					>
 				</div>
 				<div class="m-2 flex">
-					<img
+					<img width="150" height="150"
 						src="/images/pictos/FFACB_picto_phone_dark.svg"
 						class="w-6 h-6 rounded-full bg-dark"
 						alt="Tel"
@@ -53,7 +59,7 @@
 				<h2 class="uppercase font-bold ml-12">Services administratifs :</h2>
 				<p class="font-semibold ml-12">FFACB</p>
 				<div class="m-2 flex">
-					<img
+					<img width="150" height="150"
 						src="/images/pictos/FFACB_picto_localisation_dark.svg"
 						class="w-6 h-6 rounded-full bg-dark"
 						alt="Tel"

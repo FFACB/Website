@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import SimpleButton from '$lib/components/SimpleButton.svelte';
 	// import { onMount } from 'svelte';
 
@@ -54,10 +55,15 @@
 	// });
 </script>
 
+<Seo
+	title="Artisans du bâtiment : créer ou rejoindre une coopérative | FFACB"
+	description="Fonctionnement d'une coopérative artisanale et accompagnement de la FFACB pour créer ou rejoindre une coopérative d'artisans du bâtiment."
+/>
+
 <div
 	class="w-full h-[calc(100vh-112px)] flex flex-col justify-end items-start relative shadow-inner"
 >
-	<img
+	<img width="1872" height="1080"
 		class="w-full h-full object-cover bg-cover absolute"
 		src="/images/GRANDVOINET.CHAPELLE.DES.BUIS.jpg?width=1920&height=1080"
 		alt="federation"
@@ -65,7 +71,7 @@
 	<div
 		class="relative sm:ml-32 ml-0 flex h-[95%] sm:w-2/5 w-full flex-col justify-end items-center overflow-hidden"
 	>
-		<img
+		<img width="240" height="543"
 			class="absolute w-full top-0 sm:block hidden"
 			alt="background"
 			src="/images/pictos/FFACB_formebleu.svg"
@@ -312,7 +318,7 @@
 <div class="bg-dark flex justify-center items-center pt-9 pb-9">
 	<div class="h-auto sm:block hidden">
 		<div class=" border bg-white border-black rounded-full p-4 w-32">
-			<img src="/images/femme.png" class="" alt="picto quali" />
+			<img width="611" height="600" src="/images/femme.png" class="" alt="picto quali" />
 		</div>
 	</div>
 	<div class="sm:w-3/5 w-full p-16 sm:p-0 sm:ml-7">
@@ -502,7 +508,7 @@
 <div class="bg-dark flex justify-center items-center pt-9 pb-9">
 	<div class="h-auto sm:block hidden">
 		<div class=" border bg-white border-black rounded-full p-4 w-32">
-			<img src="/images/homme.png" class="" alt="picto quali" />
+			<img width="550" height="600" src="/images/homme.png" class="" alt="picto quali" />
 		</div>
 	</div>
 	<div class="sm:w-3/5 w-full p-16 sm:p-0 sm:ml-7">
@@ -596,7 +602,7 @@
 <div class="bg-dark flex justify-center items-center pt-9 pb-9">
 	<div class="h-auto sm:block hidden">
 		<div class=" border bg-white border-black rounded-full p-4 w-32">
-			<img src="/images/homme.png" class="" alt="picto quali" />
+			<img width="550" height="600" src="/images/homme.png" class="" alt="picto quali" />
 		</div>
 	</div>
 	<div class="sm:w-3/5 w-full sm:ml-7 sm:p-0 p-16">
@@ -815,7 +821,7 @@
 						juridiques, que ce soit pour faciliter leur gestion au quotidien en développant des outils
 						ou encore les conseiller et les orienter en cas de litige.
 
-						<img src="/images/IMG_20240705_110605.jpg" class="mt-8 rounded-3xl" alt="" />
+						<img width="800" height="600" src="/images/IMG_20240705_110605.jpg" class="mt-8 rounded-3xl" alt="" />
 					</div>
 					<div class="basis-1/2 sm:p-16 p-8">
 						<p class="font-semibold">Les missions principales du service juridique de la FFACB :</p>
@@ -900,7 +906,7 @@
 						relations et permettre plus facilement aux coopératives d'obtenir les assurances
 						attendues.
 
-						<img src="/images/4 apres.jpg" class="mt-8 rounded-3xl" alt="" />
+						<img width="800" height="450" src="/images/4 apres.jpg" class="mt-8 rounded-3xl" alt="" />
 					</div>
 					<div class="basis-1/2 p-16">
 						<p class="font-semibold">
@@ -985,7 +991,7 @@
 						Grâce à leur statut juridique, les coopératives artisanales bénéficient d'avantages fiscaux
 						et d'une réglementation propre qui exige un audit obligatoire au minimum tous les 5 ans.
 
-						<img src="/images/20240624_075651.jpg" class="mt-8 rounded-3xl" alt="" />
+						<img width="800" height="600" src="/images/20240624_075651.jpg" class="mt-8 rounded-3xl" alt="" />
 					</div>
 					<div class="basis-1/2 p-16">
 						<p class="font-semibold">
@@ -1078,7 +1084,7 @@
 							</li>
 						</ul>
 
-						<img src="/images/DSC13-5-scaled.jpg" class="mt-8 rounded-3xl" alt="" />
+						<img width="800" height="533" src="/images/DSC13-5-scaled.jpg" class="mt-8 rounded-3xl" alt="" />
 					</div>
 					<div class="basis-1/2 p-16">
 						<p class="font-semibold">
@@ -1117,7 +1123,7 @@
 						La refonte des outils de communication comme la création d'un nouveau site internet ou le
 						lancement d'une newsletter vont permettre de redynamiser les échanges entre les coopératives.
 
-						<img src="/images/DSC13-5-scaled.jpg" class="mt-8 rounded-3xl" alt="" />
+						<img width="800" height="533" src="/images/DSC13-5-scaled.jpg" class="mt-8 rounded-3xl" alt="" />
 					</div>
 					<div class="basis-1/2 p-16">
 						<p class="font-semibold">

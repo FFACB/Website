@@ -1,7 +1,13 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	export let data;
 	const { mentionsLegales } = data;
 </script>
+
+<Seo
+	title="Mentions légales et confidentialité | FFACB"
+	description="Mentions légales du site ffacb.fr et politique de protection des données personnelles."
+/>
 
 <div class="bg-white w-full">
 	<div class="mentions">

@@ -11,7 +11,7 @@
 >
 	<div class="h-full">
 		<a href="/">
-			<img
+			<img width="750" height="300"
 				class="w-full h-full object-contain bg-contain"
 				src="/images/pictos/FFACB_logo_horizontal_couleur.svg"
 				alt="FFACB logo"

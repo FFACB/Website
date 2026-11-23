@@ -1,4 +1,5 @@
 <script>
+	import Seo from '$lib/components/Seo.svelte';
 	import SimpleButton from '$lib/components/SimpleButton.svelte';
 
 	export let data;
@@ -6,10 +7,15 @@
 	const { actualites, count, pageNumber, maxPageNumber, pages } = actualitesDatas;
 </script>
 
+<Seo
+	title="Actualités de la fédération | FFACB"
+	description="Les dernières actualités de la FFACB et de son réseau de coopératives d'artisans du bâtiment."
+/>
+
 <div
 	class="w-full h-[calc(100vh-112px)] flex flex-col justify-end items-start relative shadow-inner"
 >
-	<img
+	<img width="1620" height="1080"
 		class="w-full h-full object-cover bg-cover absolute"
 		src="/images/DSC03-6-scaled.jpg?width=1920&height=1080"
 		alt="federation"
@@ -17,7 +23,7 @@
 	<div
 		class="relative sm:ml-32 ml-0 flex h-[100%] sm:w-2/5 w-full flex-col justify-end items-center overflow-hidden"
 	>
-		<img
+		<img width="240" height="543"
 			class="absolute w-full top-0 sm:block hidden"
 		alt="background" src="/images/pictos/FFACB_formebleu.svg" />
 		<div class="z-10 p-16 flex flex-col justify-center mb-16">

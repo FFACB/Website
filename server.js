@@ -22,7 +22,7 @@ app.all(/.*/, function (req, res, next) {
 	if (host.match(/^www\..*/i)) {
 		next();
 	} else {
-		res.redirect(301, 'http://www.' + host + req.url);
+		res.redirect(301, 'https://www.' + host + req.url);
 	}
 });
 

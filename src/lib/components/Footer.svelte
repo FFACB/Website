@@ -12,7 +12,7 @@
 	>
 		<div class="sm:w-1/5 w-full sm:h-full h-56 p-8">
 			<a href="/">
-				<img
+				<img width="500" height="500"
 					class="w-full h-full bg-contain object-contain"
 					src="/images/pictos/FFACB_logo_icone_white.svg"
 					alt="FFACB logo"
@@ -60,11 +60,11 @@
 				<a class="uppercase font-bold text-blue" href="/contact">Nous contacter</a>
 			</div>
 			<div class="m-2 flex mb-4">
-				<img src="/images/pictos/FFACB_picto_phone.svg" class="w-6 h-6 rounded-full" alt="Tel" />
+				<img width="150" height="150" src="/images/pictos/FFACB_picto_phone.svg" class="w-6 h-6 rounded-full" alt="Tel" />
 				<a class="uppercase ml-4" href="tel:+33553235570">+33(0)5 53 23 55 70</a>
 			</div>
 			<div class="m-2 flex">
-				<img
+				<img width="150" height="150"
 					src="/images/pictos/FFACB_picto_localisation.svg"
 					class="w-6 h-6 rounded-full"
 					alt="Map"
@@ -76,7 +76,7 @@
 				>
 			</div>
 			<div class="m-2 flex mb-4">
-				<img src="/images/linkedin.png" class="w-6 h-6 rounded-full" alt="Tel" />
+				<img width="600" height="600" src="/images/linkedin.png" class="w-6 h-6 rounded-full" alt="Tel" />
 				<a class="uppercase ml-4" target="_blank" href="https://fr.linkedin.com/company/ffacb">linkedin FFACB</a>
 			</div>
 		</div>

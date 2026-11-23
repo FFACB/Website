@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	let activeIndex = 0;
 	let activeHover = 0;
 	const dates = [
@@ -73,10 +74,15 @@
 	let activeServices = false;
 </script>
 
+<Seo
+	title="La fédération : histoire, missions et chiffres clés | FFACB"
+	description="L'histoire de la FFACB depuis 1988, ses missions, ses valeurs et son réseau de coopératives d'artisans du bâtiment en France."
+/>
+
 <div
 	class="w-full h-[calc(100vh-112px)] flex flex-col justify-end items-start relative shadow-inner"
 >
-	<img
+	<img width="1200" height="801"
 		class="w-full h-full object-cover bg-cover absolute"
 		src="/images/AGC/Image10.jpg?width=1920&height=1080"
 		alt="federation"
@@ -84,7 +90,7 @@
 	<div
 		class="relative sm:ml-32 ml-0 flex h-[100%] sm:w-2/5 w-full flex-col justify-end items-center overflow-hidden"
 	>
-		<img
+		<img width="240" height="543"
 			class="absolute w-full top-0 sm:block hidden"
 			alt="background"
 			src="/images/pictos/FFACB_formebleu.svg"
@@ -181,7 +187,7 @@
 <div class="bg-dark flex justify-center items-center pt-9 pb-9">
 	<div class="h-auto sm:block hidden">
 		<div class=" border bg-white border-black rounded-full p-4 w-32">
-			<img src="/images/homme.png" class="" alt="picto quali" />
+			<img width="550" height="600" src="/images/homme.png" class="" alt="picto quali" />
 		</div>
 	</div>
 	<div class="sm:w-3/5 w-full p-16 sm:p-0 sm:ml-7">
@@ -199,28 +205,28 @@
 </div>
 <div class="flex h-1/5">
 	<div class="w-1/4">
-		<img
+		<img width="800" height="517"
 			class="w-full h-full object-cover bg-cover"
 			src="/images/photo-home-01.jpg"
 			alt="illustration réalisation"
 		/>
 	</div>
 	<div class="w-1/4">
-		<img
+		<img width="800" height="517"
 			class="w-full h-full object-cover bg-cover"
 			src="/images/photo-home-02.jpg"
 			alt="illustration réalisation"
 		/>
 	</div>
 	<div class="w-1/4">
-		<img
+		<img width="800" height="517"
 			class="w-full h-full object-cover bg-cover"
 			src="/images/photo-home-03.jpg"
 			alt="illustration réalisation"
 		/>
 	</div>
 	<div class="w-1/4">
-		<img
+		<img width="800" height="517"
 			class="w-full h-full object-cover bg-cover"
 			src="/images/photo-home-04.jpg"
 			alt="illustration réalisation"
@@ -365,7 +371,7 @@
 <div class="bg-dark flex justify-center items-center pt-9 pb-9">
 	<div class="h-auto sm:block hidden">
 		<div class=" border bg-white border-black rounded-full p-4 w-32">
-			<img src="/images/homme.png" class="" alt="picto quali" />
+			<img width="550" height="600" src="/images/homme.png" class="" alt="picto quali" />
 		</div>
 	</div>
 	<div class="sm:w-3/5 w-full p-16 sm:p-0 sm:ml-7">

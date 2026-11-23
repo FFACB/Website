@@ -49,13 +49,16 @@ const sharpen = function ({
 	};
 
 	sharp(fullpath)
+		.rotate() // applique l'orientation EXIF des photos de téléphone
 		.resize({
 			width: parseInt(localConfig.width),
 			height: parseInt(localConfig.height),
 			fit: 'inside', // 'inside' ensures that the image is not upscaled
-			withoutEnlargement: true, // Prevent enlargement of smaller images
-			quality: parseInt(localConfig.quality)
+			withoutEnlargement: true // Prevent enlargement of smaller images
 		})
+		// Encode réellement dans le format annoncé par le Content-Type (WebP par défaut) :
+		// sans cela, sharp renvoyait l'image dans son format d'origine.
+		.toFormat(SHARP_DEFAULT_FORMAT, { quality: parseInt(localConfig.quality) })
 		.toBuffer((err, data, info) => {
 			if (typeof callback === 'function') {
 				return callback(err, data, info, SHARP_DEFAULT_FORMAT);

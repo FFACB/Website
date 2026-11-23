@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { browser } from '$app/environment';
 	import { Autoplay, EffectFade, Pagination } from 'swiper/modules';
 	import SimpleButton from '$lib/components/SimpleButton.svelte';
@@ -42,41 +43,46 @@
 	}
 </script>
 
+<Seo
+	title="FFACB – Fédération Française des Artisans Coopérateurs du Bâtiment"
+	description="Organisation professionnelle nationale depuis 1988, la FFACB fédère les coopératives d'artisans du bâtiment : construction de maisons individuelles, rénovation, agrandissement."
+/>
+
 	<div
 		class="w-full h-[calc(100vh-112px)] flex flex-col justify-end items-start relative shadow-inner"
 	>
 		<div class="swiper swiper-home w-full h-full !absolute">
 			<div class="swiper-wrapper">
 				<div class="swiper-slide">
-					<img
+					<img width="1440" height="1080"
 						class="w-full h-full object-cover bg-cover"
 						src="/images/aa13a171-ec01-489e-bd5d-36032fb5352b.jpg?width=1920&height=1080"
 						alt="federation"
 					/>
 				</div>
 				<div class="swiper-slide">
-					<img
+					<img width="1440" height="1080"
 						class="w-full h-full object-cover bg-cover"
 						src="/images/a43316f9-262f-4e9a-a04b-05f565335047.jpg?width=1920&height=1080"
 						alt="federation"
 					/>
 				</div>
 				<div class="swiper-slide">
-					<img
+					<img width="1620" height="1080"
 						class="w-full h-full object-cover bg-cover"
 						src="/images/ext2OK.jpg?width=1920&height=1080"
 						alt="federation"
 					/>
 				</div>
 				<div class="swiper-slide">
-					<img
+					<img width="1620" height="1080"
 						class="w-full h-full object-cover bg-cover"
 						src="/images/DSC03-6-scaled.jpg?width=1920&height=1080"
 						alt="federation"
 					/>
 				</div>
 				<div class="swiper-slide">
-					<img
+					<img width="1152" height="864"
 						class="w-full h-full object-cover bg-cover"
 						src="/images/-18564146_IMG_20230406_150627_6647277_resized.jpg?width=1920&height=1080"
 						alt="federation"
@@ -89,7 +95,7 @@
 		<div
 			class="relative sm:ml-32 ml-0 flex h-[95%] flex-col sm:w-2/5 w-full justify-end items-center overflow-hidden"
 		>
-			<img
+			<img width="240" height="543"
 				class="absolute w-full top-0 z-10 sm:block hidden"
 				alt="background"
 				src="/images/pictos/FFACB_formebleu.svg"
@@ -113,28 +119,28 @@
 	</div>
 	<div class="flex h-1/4">
 		<div class="w-1/4">
-			<img
+			<img width="800" height="517"
 				class="w-full h-full object-cover bg-cover"
 				src="/images/photo-home-01.jpg"
 				alt="illustration réalisation"
 			/>
 		</div>
 		<div class="w-1/4">
-			<img
+			<img width="800" height="517"
 				class="w-full h-full object-cover bg-cover"
 				src="/images/photo-home-02.jpg"
 				alt="illustration réalisation"
 			/>
 		</div>
 		<div class="w-1/4">
-			<img
+			<img width="800" height="517"
 				class="w-full h-full object-cover bg-cover"
 				src="/images/photo-home-03.jpg"
 				alt="illustration réalisation"
 			/>
 		</div>
 		<div class="w-1/4">
-			<img
+			<img width="800" height="517"
 				class="w-full h-full object-cover bg-cover"
 				src="/images/photo-home-04.jpg"
 				alt="illustration réalisation"
@@ -174,7 +180,7 @@
 	</div>
 	<div class="bg-red flex justify-center items-center pt-9 flex-col sm:flex-row pb-9 sm:p-32 p-8">
 		<div class="h-auto">
-			<img class="h-48" src="/images/carte-pin.jpg" alt="persona" />
+			<img width="354" height="370" class="h-48 w-auto" src="/images/carte-pin.jpg" alt="persona" />
 		</div>
 		<div class="w-3/5 ml-7">
 			<h3 class="h2-blue text-white font-bold">Trouver votre coopérative ?</h3>

@@ -1,9 +1,22 @@
 <script lang="ts">
 	import Reader from '$lib/components/editor/Reader.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 
 	export let data;
 	const { actualite , pictureAsset} = data;
+
+	// Description de la page : le résumé de l'article, coupé à 160 caractères sans couper un mot.
+	function resumer(texte: string, max = 160): string {
+		const propre = texte.replace(/\s+/g, ' ').trim();
+		if (propre.length <= max) return propre;
+		return propre.slice(0, propre.lastIndexOf(' ', max - 1)) + '…';
+	}
 </script>
+
+<Seo
+	title="{actualite?.titre ?? 'Actualité'} | FFACB"
+	description={resumer(actualite?.description ?? '')}
+/>
 
 <div class="bg-white">
 

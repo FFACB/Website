@@ -1,5 +1,6 @@
 <script lang="ts">
 	//@ts-nocheck
+	import Seo from '$lib/components/Seo.svelte';
 	import { browser } from '$app/environment';
 	import { isNumber } from 'chart.js/helpers';
 	import { onMount } from 'svelte';
@@ -318,6 +319,11 @@
 		};
 	}
 </script>
+
+<Seo
+	title="Trouver une coopérative d'artisans près de chez vous | FFACB"
+	description="Carte et annuaire des coopératives d'artisans du bâtiment membres de la FFACB, région par région."
+/>
 
 <div class="cooperatives-container flex md:flex-row flex-col bg-white shadow-inner">
 	<div class="p-16 min-w-[25%]">
