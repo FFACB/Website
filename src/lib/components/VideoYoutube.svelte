@@ -8,10 +8,11 @@
 
 	let { id, titre }: Props = $props();
 
-	// Lecture automatique sans son (seule autorisée par les navigateurs), sans contrôles, en boucle
-	// pour éviter l'écran de fin YouTube et ses suggestions. enablejsapi permet de piloter le lecteur.
+	// Lecture au clic, avec le son et les contrôles (les navigateurs interdisent la lecture
+	// automatique avec le son), en boucle pour éviter l'écran de fin YouTube et ses suggestions.
+	// enablejsapi permet de piloter le lecteur.
 	const src = $derived(
-		`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}` +
+		`https://www.youtube-nocookie.com/embed/${id}?controls=1&loop=1&playlist=${id}` +
 			'&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1'
 	);
 
@@ -21,9 +22,9 @@
 		lecteur?.contentWindow?.postMessage(JSON.stringify(message), '*');
 	}
 
-	// YouTube affiche d'office ses sous-titres sur une vidéo lue sans son, et cc_load_policy=0 ne
-	// l'en empêche pas : ils se superposaient à ceux déjà incrustés dans la vidéo. On retire le
-	// module de sous-titres à chaque démarrage de lecture (la boucle relance la vidéo).
+	// Les sous-titres YouTube (activés d'office selon les préférences du visiteur, et que
+	// cc_load_policy=0 n'empêche pas) se superposeraient à ceux déjà incrustés dans la vidéo. On
+	// retire le module de sous-titres à chaque démarrage de lecture (la boucle relance la vidéo).
 	function masquerSousTitres() {
 		envoyer({ event: 'command', func: 'unloadModule', args: ['captions'] });
 		envoyer({ event: 'command', func: 'setOption', args: ['captions', 'track', {}] });
