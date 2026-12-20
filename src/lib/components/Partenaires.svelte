@@ -3,6 +3,7 @@
 	import { Autoplay } from 'swiper/modules';
 	import swiper from 'swiper';
 	import 'swiper/css';
+	import { vignette } from '$lib/client/utils/image';
 
 	type Partenaire = {
 		id: string;
@@ -310,7 +311,7 @@
 								>
 									<img
 										class="h-16 sm:h-20 w-auto max-w-full mx-auto object-contain opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
-										src={partenaire.logo}
+										src={vignette(partenaire.logo)}
 										alt={partenaire.name}
 										loading="lazy"
 									/>
@@ -327,7 +328,7 @@
 								>
 									<img
 										class="h-16 sm:h-20 w-auto max-w-full mx-auto object-contain opacity-90"
-										src={partenaire.logo}
+										src={vignette(partenaire.logo)}
 										alt={partenaire.name}
 										loading="lazy"
 									/>

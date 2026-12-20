@@ -19,6 +19,13 @@ const middlewares = function (app, dirname) {
 		// reconnaître l'extension et faisaient servir l'image d'origine sans redimensionnement.
 		if (imageRegex.test(req.path)) {
 			const { width, height } = req.query;
+
+			// Image envoyée depuis l'admin, sans taille demandée : on sert le fichier tel qu'il a été
+			// enregistré, avec la résolution et la qualité choisies dans l'admin.
+			if (req.baseUrl === '/uploads' && !width && !height) {
+				return next();
+			}
+
 			const racine = path
 				.join(dirname, req.baseUrl.includes('images') ? 'static' : '', req.baseUrl)
 				.replace('\\', '');

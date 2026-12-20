@@ -1,6 +1,7 @@
 <script>
 	import Seo from '$lib/components/Seo.svelte';
 	import SimpleButton from '$lib/components/SimpleButton.svelte';
+	import { vignette } from '$lib/client/utils/image';
 
 	export let data;
 	const { actualitesDatas } = data;
@@ -41,7 +42,7 @@
 				>
 					<div class="w-full overflow-hidden mb-4">
 						<img
-							src={actualite.photo}
+							src={vignette(actualite.photo)}
 							alt="article"
 							class="w-full h-full object-cover bg-cover rounded-3xl"
 						/>

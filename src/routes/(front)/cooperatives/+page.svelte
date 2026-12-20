@@ -1,6 +1,7 @@
 <script lang="ts">
 	//@ts-nocheck
 	import Seo from '$lib/components/Seo.svelte';
+	import { vignette } from '$lib/client/utils/image';
 	import { browser } from '$app/environment';
 	import { isNumber } from 'chart.js/helpers';
 	import { onMount } from 'svelte';
@@ -166,9 +167,9 @@
 								<div>
 							 		<h3 class="h2-blue font-bold text-sm">Images :</h3>
 									<div class="flex flex-row flex-wrap justify-center items-center">
-										<img src="${coop.photo1}" class="w-full h-full object-cover bg-cover rounded-3xl" alt="photo1" />
-										${coop.photo2 != '' ? `<img src="${coop.photo2}" class="w-full h-full object-cover bg-cover rounded-3xl" alt="photo2" />` : ''}
-										${coop.photo3 != '' ? `<img src="${coop.photo3}" class="w-full h-full object-cover bg-cover rounded-3xl" alt="photo2" />` : ''}
+										<img src="${vignette(coop.photo1)}" class="w-full h-full object-cover bg-cover rounded-3xl" alt="photo1" />
+										${coop.photo2 != '' ? `<img src="${vignette(coop.photo2)}" class="w-full h-full object-cover bg-cover rounded-3xl" alt="photo2" />` : ''}
+										${coop.photo3 != '' ? `<img src="${vignette(coop.photo3)}" class="w-full h-full object-cover bg-cover rounded-3xl" alt="photo2" />` : ''}
 										
 									</div>
 								</div>

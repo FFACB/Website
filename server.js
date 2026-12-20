@@ -35,7 +35,7 @@ app.use((req, res, next) => {
 
 middlewares(app, __dirname);
 
-app.use(`/${PUBLIC_UPLOADS_FOLDER_NAME}`, express.static(PUBLIC_UPLOADS_FOLDER_NAME));
+app.use(`/${PUBLIC_UPLOADS_FOLDER_NAME}`, express.static(PUBLIC_UPLOADS_FOLDER_NAME, { maxAge: '4h' }));
 app.use(handler);
 
 saveLogs();

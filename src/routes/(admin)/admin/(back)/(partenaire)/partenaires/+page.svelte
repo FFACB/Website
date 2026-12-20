@@ -6,6 +6,7 @@
 	import ButtonDelete from '$lib/components/admin/buttons/delete/ButtonDelete.svelte';
 	import type { ActionResult } from '@sveltejs/kit';
 	import { enhance } from '$app/forms';
+	import { vignette } from '$lib/client/utils/image';
 	import {
 		SUPRESSION_ERROR,
 		SUPRESSION_FAILED,
@@ -78,7 +79,7 @@
 					<div class="h-full !p-0">
 						{#if partenaire.logo != null && partenaire.logo.length > 0}
 							<img
-								src={partenaire.logo}
+								src={vignette(partenaire.logo)}
 								alt={partenaire.name}
 								class="w-32 h-full object-contain rounded-container-token bg-white"
 							/>

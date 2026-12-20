@@ -1,6 +1,7 @@
 <script lang="ts">
 	// import type { Actualite } from '@prisma/client';
 	import SimpleButton from './SimpleButton.svelte';
+	import { vignette } from '$lib/client/utils/image';
 
 	interface Props {
 		actualites: any[];
@@ -18,7 +19,7 @@
 				<div class="bg-white rounded-3xl flex flex-col justify-between items-start p-4 h-full">
 					<div class="w-full overflow-hidden mb-4">
 						<img
-							src={actualite.photo}
+							src={vignette(actualite.photo)}
 							alt="article"
 							class="w-full h-full object-cover bg-cover rounded-3xl"
 						/>
