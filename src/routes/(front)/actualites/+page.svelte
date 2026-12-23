@@ -2,6 +2,7 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import SimpleButton from '$lib/components/SimpleButton.svelte';
 	import { vignette } from '$lib/client/utils/image';
+	import { urlActualite } from '$lib/client/utils/slug';
 
 	export let data;
 	const { actualitesDatas } = data;
@@ -57,7 +58,7 @@
 					<div class="w-full flex items-end justify-end">
 						<SimpleButton
 							title="Lire plus"
-							link="/actualites/{actualite.id}"
+							link={urlActualite(actualite)}
 							backgroundColor="bg-dark"
 							borderColor="border-dark"
 						></SimpleButton>

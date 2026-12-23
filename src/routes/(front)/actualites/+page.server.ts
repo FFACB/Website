@@ -17,6 +17,7 @@ export const load: PageServerLoad = async ({ url }) => {
 	} catch (_) {}
 
 	const query = {
+		orderBy: { createdAt: 'desc' },
 		skip: (pageNumber - 1) * ACTUALITES_PAR_PAGE,
 		take: ACTUALITES_PAR_PAGE
 	} satisfies Prisma.ActualiteFindManyArgs;

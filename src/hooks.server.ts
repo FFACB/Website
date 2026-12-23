@@ -1,5 +1,10 @@
 import { lucia } from '$lib/server/lucia';
-import { type Handle } from '@sveltejs/kit';
+import { completerSlugs } from '$lib/server/actualites/slug';
+import { type Handle, type ServerInit } from '@sveltejs/kit';
+
+export const init: ServerInit = async () => {
+	await completerSlugs();
+};
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const sessionId = event.cookies.get(lucia.sessionCookieName);

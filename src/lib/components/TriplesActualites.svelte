@@ -2,6 +2,7 @@
 	// import type { Actualite } from '@prisma/client';
 	import SimpleButton from './SimpleButton.svelte';
 	import { vignette } from '$lib/client/utils/image';
+	import { urlActualite } from '$lib/client/utils/slug';
 
 	interface Props {
 		actualites: any[];
@@ -34,7 +35,7 @@
 					<div class="w-full flex items-end justify-end">
 						<SimpleButton
 							title="Lire plus"
-							link="/actualites/{actualite.id}"
+							link={urlActualite(actualite)}
 							backgroundColor="bg-dark"
 							borderColor="border-dark"
 						></SimpleButton>

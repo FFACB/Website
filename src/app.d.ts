@@ -61,6 +61,7 @@ declare global {
 	export type ActualiteListing = {
 		id: string;
 		titre: string;
+		slug: string | null;
 		pictureAssetId_Principale: string;
 		description: string;
 		contenu: string;

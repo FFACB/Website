@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance, applyAction } from '$app/forms';
 	import { IsEmptyString } from '$lib/client/utils/type.js';
+	import { slugifier } from '$lib/client/utils/slug';
 	import Writer from '$lib/components/editor/Writer.svelte';
 	import { goto } from '$app/navigation';
 	import { getToastStore } from '@skeletonlabs/skeleton';
@@ -28,6 +29,10 @@
 	let { data } = $props();
 
 	let { actualite, pictureAsset } = $state(data);
+
+	// L'adresse suit le titre tant que l'actualité est nouvelle et que l'adresse n'a pas été saisie à la main.
+	let slug = $state(data.actualite?.slug ?? '');
+	let slugFixe = $state(data.actualite != null);
 
 	let writer: Writer | null = $state(null);
 
@@ -71,6 +76,8 @@
 					if (typeof result.data !== 'undefined') {
 						actualite = result.data.actualite;
 						pictureAsset = result.data.pictureAsset;
+						slug = result.data.actualite.slug;
+						slugFixe = true;
 						picturePicker?.loadAssetRelation(pictureAsset);
 					}
 
@@ -149,7 +156,24 @@
 			enctype="multipart/form-data"
 			use:enhance={submitCreateActualite}
 		>
-			<Text name="Titre" identifier="titre" value={actualite?.titre} />
+			<Text
+				name="Titre"
+				identifier="titre"
+				value={actualite?.titre}
+				oninput={(event) => {
+					if (!slugFixe) slug = slugifier(event.currentTarget.value);
+				}}
+			/>
+			<Text
+				name="Adresse de la page"
+				identifier="slug"
+				value={slug}
+				aide="www.ffacb.fr/actualites/{slug || '…'} — Proposée à partir du titre. À choisir avant de publier : si elle change ensuite, les liens déjà partagés ne fonctionneront plus."
+				oninput={(event) => {
+					slug = event.currentTarget.value;
+					slugFixe = slug !== '';
+				}}
+			/>
 			<PicturePicker bind:this={picturePicker} assetName="Photo Principale" />
 			<Textarea name="Description courte" identifier="description" value={actualite?.description} />
 

@@ -33,6 +33,7 @@ model Parametre {
 model Actualite {
   id                        String   @id @default(uuid())
   titre                     String
+  slug                      String?  @unique
   pictureAssetId_Principale String
   description               String
   contenu                   String

@@ -5,6 +5,7 @@ import type { Actions, PageServerLoad } from './$types';
 export type ActualiteListing = {
 	id: string;
 	titre: string;
+	slug: string | null;
 	pictureAssetId_Principale: string;
 	description: string;
 	contenu: string;
@@ -14,7 +15,7 @@ export type ActualiteListing = {
 
 export const load: PageServerLoad = async () => {
 	const actualites: ActualiteListing[] = await Promise.all(
-		(await prisma.actualite.findMany()).map(async (actualite) => {
+		(await prisma.actualite.findMany({ orderBy: { createdAt: 'desc' } })).map(async (actualite) => {
 			const pictureAsset = await prisma.pictureAsset.findUnique({
 				where: {
 					id: actualite.pictureAssetId_Principale

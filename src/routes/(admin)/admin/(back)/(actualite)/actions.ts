@@ -6,6 +6,8 @@ import { logger } from '$lib/server/logs';
 import { savePictureAsset } from '$lib/server/assets/picture/picture-asset-upload';
 import { saveFileAsset } from '$lib/server/assets/file/file-asset-upload';
 import { saveVideoAsset } from '$lib/server/assets/video/video-asset-upload';
+import { slugDisponible } from '$lib/server/actualites/slug';
+import { slugifier } from '$lib/client/utils/slug';
 
 const authAction = async (event: RequestEvent): Promise<boolean> => {
 	return event.locals.user != null;
@@ -26,6 +28,7 @@ export const action_upsert = async (event: RequestEvent) => {
 	const {
 		id,
 		titre,
+		slug,
 		description,
 		contenu,
 		pp_id_0,
@@ -86,18 +89,26 @@ export const action_upsert = async (event: RequestEvent) => {
 			});
 		}
 
+		// Adresse saisie dans l'admin ; laissée vide, elle est tirée du titre.
+		const adresse = await slugDisponible(
+			slugifier(typeof slug === 'string' ? slug : '') || (titre as string),
+			id
+		);
+
 		const actualite: Actualite | null = await prisma.actualite.upsert({
 			where: {
 				id
 			},
 			create: {
 				titre: titre as string,
+				slug: adresse,
 				description: description as string,
 				pictureAssetId_Principale: savePhotoPrincipale.relation?.id ?? '',
 				contenu
 			},
 			update: {
 				titre: titre as string,
+				slug: adresse,
 				description: description as string,
 				pictureAssetId_Principale: savePhotoPrincipale.relation?.id ?? '',
 				contenu

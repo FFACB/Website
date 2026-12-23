@@ -1,6 +1,7 @@
 import type { RequestHandler } from './$types';
 import { prisma } from '$lib/server/prisma';
 import { SITE_URL } from '$lib/seo';
+import { urlActualite } from '$lib/client/utils/slug';
 
 export const prerender = false;
 
@@ -36,13 +37,13 @@ function entree(chemin: string, dateModification?: Date): string {
 
 export const GET: RequestHandler = async () => {
 	const actualites = await prisma.actualite.findMany({
-		select: { id: true, createdAt: true },
+		select: { id: true, slug: true, createdAt: true },
 		orderBy: { createdAt: 'desc' }
 	});
 
 	const entrees = [
 		...PAGES.map((chemin) => entree(chemin)),
-		...actualites.map((actualite) => entree(`/actualites/${actualite.id}`, actualite.createdAt))
+		...actualites.map((actualite) => entree(urlActualite(actualite), actualite.createdAt))
 	];
 
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>

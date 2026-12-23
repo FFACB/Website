@@ -5,7 +5,7 @@ import type { LayoutServerLoad } from './$types';
 export const load: LayoutServerLoad = async () => {
 
 	const actualites: ActualiteListing[] = await Promise.all(
-		(await prisma.actualite.findMany({ take: 3 })).map(async (actualite) => {
+		(await prisma.actualite.findMany({ take: 3, orderBy: { createdAt: 'desc' } })).map(async (actualite) => {
 			const pictureAsset = await prisma.pictureAsset.findUnique({
 				where: {
 					id: actualite.pictureAssetId_Principale

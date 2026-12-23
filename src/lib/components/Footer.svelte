@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { urlActualite } from '$lib/client/utils/slug';
+
 	interface Props {
 		actualites: ActualiteListing[];
 	}
@@ -48,7 +50,7 @@
 			</div>
 			{#each actualites as actualite}
 				<div class=" m-2">
-					<a class="uppercase text-xs" href="/actualites/{actualite.id}"
+					<a class="uppercase text-xs" href={urlActualite(actualite)}
 						><span class="w-2 h-2 inline-block bg-blue rounded-full mr-2"
 						></span>{actualite.titre}</a
 					>
